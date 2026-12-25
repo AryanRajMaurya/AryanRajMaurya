@@ -110,18 +110,18 @@ each one ships.
 | **@TheIZGIV** | Autonomous content agent — runs a YouTube, Instagram and Facebook channel with no human in the publishing loop | **Live** |
 | **friday** | Agentic voice assistant, RAG-backed memory | Under remake |
 | **llama** | Self-hosted LLM API hosting | Under remake |
-| **groq** | Groq/Llama chat panel, paid access | Under remake |
-| **stream** | High-fidelity music streaming | Under remake |
-| **chat** | Social suite and media board | Under remake |
-| **image** | AI image generation hub | Under remake |
-| **wallpaper** | Premium HD wallpaper library | Under remake |
+| **groq** | Groq/Llama chat panel | [izgiv-groq.vercel.app](https://izgiv-groq.vercel.app) ⚠️ |
+| **stream** | High-fidelity music streaming | [izgiv-stream.vercel.app](https://izgiv-stream.vercel.app) |
+| **chat** | Ephemeral encrypted chat — no accounts, no logs | [izgiv-chat.levelingdragon.workers.dev](https://izgiv-chat.levelingdragon.workers.dev) |
+| **image** | AI image generation hub | [izgiv-image.vercel.app](https://izgiv-image.vercel.app) |
+| **wallpaper** | Premium HD wallpaper library | [thewallpaper.vercel.app](https://thewallpaper-ieffh3zjw-levelingdragons-projects.vercel.app) ✅ |
 | **desktop** | Futuristic OS simulation | Under remake |
-| **hymn** | Ad-free music alternative | Under remake |
-| **armage** | Desktop AI companion | Under remake |
-| **chatroom** | Real-time chat engine | Under remake |
-| **monarch** | Identity node | Planned |
-| **studio** | Multi-modal platform | Planned |
-| **moody** | AI mood analysis | Planned |
+| **hymn** | AI voice assistant — conversations stay local | [izgiv-hymn.vercel.app](https://izgiv-hymn.vercel.app) |
+| **armage** | Python Flask web app | [armage.izgiv.tech](https://armage.izgiv.tech) |
+| **chatroom** | Real-time chat engine — SQLite DO + WebSocket | [izgiv-chatroom.levelingdragon.workers.dev](https://izgiv-chatroom.levelingdragon.workers.dev) |
+| **monarch** | Python bot framework | Planned |
+| **studio** | Next.js 15 creative studio | Planned |
+| **moody** | AI mood analysis | [moody.izgiv.tech](https://moody.izgiv.tech) |
 | **mail** | Verbal mail server | Planned |
 
 The pattern across all of them is the same one `shipfree` encodes: cheap
