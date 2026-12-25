@@ -109,7 +109,7 @@ each one ships.
 | **waxwing** | Crate-digging browser player — your files, Apple previews, full archive.org recordings, YouTube via its own embed | **[Live](https://aryanrajmaurya.github.io/waxwing/)** |
 | **@TheIZGIV** | Autonomous content agent — runs a YouTube, Instagram and Facebook channel with no human in the publishing loop | **Live** |
 | **friday** | Agentic voice assistant, RAG-backed memory | Under remake |
-| **llama** | Self-hosted LLM API hosting | Under remake |
+| **llama** | Free LLM API gateway — auto-routed chat + image gen | [izgiv.vercel.app](https://izgiv.vercel.app) 📖 |
 | **groq** | Groq/Llama chat panel | [izgiv-groq.vercel.app](https://izgiv-groq.vercel.app) ⚠️ |
 | **stream** | High-fidelity music streaming | [izgiv-stream.vercel.app](https://izgiv-stream.vercel.app) |
 | **chat** | Ephemeral encrypted chat — no accounts, no logs | [izgiv-chat.levelingdragon.workers.dev](https://izgiv-chat.levelingdragon.workers.dev) |
