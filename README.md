@@ -187,23 +187,6 @@ autonomous content agent that writes, edits and publishes to YouTube,
 Instagram and Facebook with no human in the publishing loop. It runs the
 channel, not just the tooling.
 - 
-## ⚡ Live Projects
-
-| Project | Live URL | Stack |
-|---------|----------|-------|
-| **IZGIV Chat** | [izgiv-chat.levelingdragon.workers.dev](https://izgiv-chat.levelingdragon.workers.dev) | CF Worker · Durable Objects · Seaview Parallax |
-| **IZGIV AI Chatbox** | [izgiv-ai-chatbox.levelingdragon.workers.dev](https://izgiv-ai-chatbox.levelingdragon.workers.dev) | CF Worker · Llama 3.3 70B · Workers AI |
-| **IZGIV Chatroom** | [izgiv-chatroom.levelingdragon.workers.dev](https://izgiv-chatroom.levelingdragon.workers.dev) | CF Worker · SQLite DO · WebSocket |
-| **IZGIV Hymn** | [izgiv-hymn.vercel.app](https://izgiv-hymn.vercel.app) | Vercel · React · Pollinations AI |
-| **IZGIV Image** | [izgiv-image.vercel.app](https://izgiv-image.vercel.app) | Vercel · shadcn/ui · Dark Glass |
-| **IZGIV Image Gen** | [izgiv-image-gen.levelingdragon.workers.dev](https://izgiv-image-gen.levelingdragon.workers.dev?prompt=test) | CF Worker · FLUX Schnell |
-| **IZGIV Text-to-Image** | [izgiv-text-to-image.levelingdragon.workers.dev](https://izgiv-text-to-image.levelingdragon.workers.dev) | CF Worker · Multimodal |
-| **IZGIV Stream** | [izgiv-stream.vercel.app](https://izgiv-stream.vercel.app) | Vercel · Next.js · TMDB |
-| **Armage** | [armage.izgiv.tech](https://armage.izgiv.tech) | Python Flask |
-| **Moody** | [moody.izgiv.tech](https://moody.izgiv.tech) | Frontend · Mood Detection |
-
-> Domain: `izgiv.is-a.dev` — approved, awaiting routing configuration.
-
 **YouTube**: [@TheIZGIV](https://www.youtube.com/@theizgiv)
 - **Instagram**: [@TheIZGIV](https://www.instagram.com/theizgiv/)
 - **Facebook**: [@TheIZGIV](https://www.facebook.com/theizgiv)
