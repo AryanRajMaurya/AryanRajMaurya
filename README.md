@@ -190,6 +190,26 @@ channel, not just the tooling.
 - **Instagram**: [@TheIZGIV](https://www.instagram.com/theizgiv/)
 - **Facebook**: [@TheIZGIV](https://www.facebook.com/theizgiv)
 
+
+## 🌐 IZGIV Ecosystem
+
+| Project | Description |
+|---------|-------------|
+| **IZGIV Chat** | Ephemeral encrypted chat — no accounts, no logs, rooms vanish |
+| **IZGIV Hymn** | AI voice assistant — conversations stay local, privacy-first |
+| **IZGIV AI Chatbox** | Modern AI chat with Cloudflare Workers AI (Llama 3.3 70B) |
+| **IZGIV Stream** | Streaming media platform |
+| **IZGIV Image** | Dark glass image generation interface |
+| **IZGIV Groq** | Next.js AI chatbot with Groq inference |
+| **IZGIV Image Gen** | FLUX image generation API |
+| **IZGIV Text-to-Image** | Multimodal image generation API |
+| **Armage** | Python Flask web application |
+| **Moody** | Mood detection application |
+| **Newzone** | Desktop environment project |
+| **Studio IZGIV** | Next.js 15 creative studio |
+| **Monarch** | Python bot framework |
+| **The Wallpaper** | Dynamic wallpaper service |
+
 ---
 
 <p align="center">
