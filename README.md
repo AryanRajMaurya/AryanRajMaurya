@@ -34,7 +34,7 @@
 ### 🧬 The Core Directive
 > "I may not know everything yet, but I trust myself to figure it out faster than most... and that's enough to keep me moving."
 
-I am a **Systems Builder** who turns scattered technologies into integrated machines. I work on real-time AI — voice agents, computer vision, streaming inference — and on the deployment layer that decides whether any of it actually reaches people.
+**Systems Builder** — scattered technologies into integrated machines: real-time AI (voice agents, computer vision, streaming inference) and the deployment layer that gets it to people.
 
 ---
 
@@ -42,13 +42,7 @@ I am a **Systems Builder** who turns scattered technologies into integrated mach
 
 #### [`shipfree`](https://github.com/AryanRajMaurya/shipfree) — deploy an AI service for $0
 
-A free tier is not a smaller paid tier. It is a different shape. Some work fits it beautifully — streaming a model response costs almost no CPU, because time spent waiting on a socket is not CPU time — and other work cannot fit at all.
-
-`shipfree` is an Agent Skill that teaches any AI coding agent how to deploy an AI service under a zero-cost budget: the platform decision matrix, the limits that actually bite, the traps that account for most free-tier failures, and working templates.
-
-What makes it different is that **every limit it quotes is verified by CI against the platform's own documentation source.** A weekly job re-reads the upstream docs, compares all 82 asserted values and opens an issue the moment one moves. A stale limit is worse than no limit, because it produces a deployment that looks correct and isn't.
-
-One repository publishes to **twelve agent harnesses** — Claude Code, Codex, Cursor, Copilot, opencode, Kimi, Grok, Devin, Cline, Kiro, OpenClaw and the agents standard.
+Agent Skill that teaches any AI coding agent to deploy under a zero-cost budget: platform matrix, the limits that actually bite, working templates. All 82 quoted limits are re-verified weekly by CI against the platform's own docs — a stale limit produces a deployment that looks correct and isn't. One repo publishes to twelve agent harnesses.
 
 ```bash
 /plugin marketplace add AryanRajMaurya/shipfree
@@ -59,36 +53,25 @@ One repository publishes to **twelve agent harnesses** — Claude Code, Codex, C
 
 #### [`IZGIV API`](https://izgiv.vercel.app) — one endpoint over every free LLM that exists
 
-Free LLM endpoints fail in a dozen distinct ways: quota exhaustion, IP bans, retired models, silent 429s, hosts that only answer residential networks. This gateway aggregates the whole unstable free pool into one OpenAI-compatible endpoint where the caller never learns — and can never learn — which upstream answered.
-
-Routing is keyless-first: all normal traffic rotates across anonymous upstreams (Pollinations Classic, Kilo Gateway, APIsFreeLLM, Free.ai) with per-call failover, and keyed routers engage only when the entire keyless pool is down. Publicly there are exactly three models — `izgiv-auto`, `izgiv-fast`, `izgiv-smart` — and every response is sanitized server-side, so no upstream model name, backend or plan tier ever leaks. A keyless caller and a key holder receive byte-identical error shapes; the 429 doesn't tell you which one you are.
-
-Conversation state lives on the server. A request can be a single `message`; the gateway returns a `conversation_id` and replays stored history from Postgres on the next call, so clients never manage context themselves. Stateless `messages[]` callers keep working unchanged — both shapes hit the same chain.
-
-Rate limiting exposed a serverless truth: in-memory counters scatter across lambda instances, so a sixth request in a minute could land on a fresh instance and pass. The limiter is now fixed-window buckets in shared Postgres with atomic upserts — 1 req/35s keyless, 5 req/min with a key — enforced identically on every instance, failing open if the database drops so chat never dies with it.
+OpenAI-compatible gateway over the unstable free-LLM pool: keyless-first rotation across anonymous upstreams with silent failover, three opaque aliases (`izgiv-auto` / `izgiv-fast` / `izgiv-smart`) that never leak backend or tier, server-side conversation context via `conversation_id`, and Postgres-backed rate limiting that survives serverless instance scatter. Source private; API and docs live.
 
 ```bash
 curl https://izgiv.vercel.app/api/chat \
   -H "Content-Type: application/json" \
   -d '{"message": "hello"}'
-# → {"choices":[{"message":{"content":"..."}}], "conversation_id": "..."}
 ```
-
-The source is private; the API and its docs are live: **[izgiv.vercel.app](https://izgiv.vercel.app)** · **[docs](https://izgiv.vercel.app/docs)**
 
 ---
 
 #### [`remotion-headless`](https://github.com/AryanRajMaurya/remotion-headless) — render Remotion where its CDN is blocked
 
-Remotion fetches Chrome Headless Shell from `remotion.media` on its first render. On a locked-down host that download dies with `read ECONNRESET`, and the CLI has no mirror flag. This wrapper resolves the same pinned Chrome for Testing build from `storage.googleapis.com`, passes `--browser-executable`, and ships the Debian image that still builds when Alpine's `apk` CDN is unreachable.
-
-It is three unrelated-looking failures with one shape: `npx remotion` resolving the core library (no `bin`) instead of `@remotion/cli`, the browser download, and `apk add: Permission denied`. CI renders a real 1080×1920 frame to prove the path.
+Resolves the pinned Chrome for Testing build from `storage.googleapis.com` instead of `remotion.media`, passes `--browser-executable`, and ships the Debian image that still builds when Alpine's `apk` CDN is unreachable. CI renders a real 1080×1920 frame to prove the path.
 
 ---
 
 #### [`waxwing`](https://aryanrajmaurya.github.io/waxwing/) — a crate-digger that plays
 
-No backend, no accounts, no uploads. The files you already own get real playback: tags and covers parsed straight out of the files, a ten-band equalizer built on Web Audio, synced lyrics from any `.lrc`, artwork that decides the accent colour of the whole interface, and a spectrum analyser — all of it in a page that works offline.
+No backend, no accounts, no uploads. Your own files with real playback: tags and covers parsed from the files, ten-band Web Audio EQ, synced `.lrc` lyrics, artwork-driven accent colours, spectrum analyser — all offline. Plus full-length Internet Archive concerts and CC records, Apple's official 30-second previews with buy links, and YouTube tracks inside YouTube's own embed. 65 tests; CI boots the app in headless Chrome before every deploy. **[Open it](https://aryanrajmaurya.github.io/waxwing/)**
 
 <p>
   <a href="https://aryanrajmaurya.github.io/waxwing/">
@@ -96,57 +79,43 @@ No backend, no accounts, no uploads. The files you already own get real playback
   </a>
 </p>
 
-It finds music too: full-length concerts and Creative Commons records from the Internet Archive, and Apple's official 30-second previews of the mainstream catalogue with a link to buy — preview-source badges on every row. (Deliberately absent: scraping download rips. Everything here is performer-permitted, openly licensed, or granted by its publisher.)
-
-It also plays YouTube songs, inside [YouTube's own embed](https://github.com/AryanRajMaurya/waxwing#plays-youtube-inside-youtube) — the one playback route the publishers have actually agreed to. A pasted link joins the queue next to your local files with its real title and channel, and the transport, seek, volume and lyric clock all work on it. The equalizer deliberately does not apply to YouTube tracks; the audio never leaves YouTube's player, and the app says so instead of letting you push a slider that changes nothing.
-
-65 tests, and on every push CI boots the app in headless Chrome and — when the sandbox allows both search engines — drives a full search-and-cue pass with mocked APIs before it deploys. in headless Chrome and refuses to deploy it if the first paint fails. **[Open it](https://aryanrajmaurya.github.io/waxwing/)** — if it looks stale, one hard reload outgrows the old cache.
-
 ---
 
 ### 🔬 Research
 
-Lead-authored, Springer-format, 2026.
+Lead-authored, Springer-format, 2026. Both target the same failure mode: a single frame is not enough evidence.
 
 | Work | Result |
 | --- | --- |
 | **Coordinate Attention-Enhanced YOLO11 for Small UAV Surveillance** | +4.2% mAP@0.5, 15% fewer false positives on small, high-velocity UAVs |
 | **Spatio-Temporal Reasoning for Motorcycle Safety Compliance** | +8.7% temporal tracking accuracy, 45+ FPS real-time reporting |
 
-Both target the same failure mode: a single frame is not enough evidence. Objects are small, fast and frequently occluded, so the work is about retaining spatial detail where it matters and rejecting single-frame errors with temporal consensus.
-
 ---
 
 ### 🌐 The IZGIV ecosystem — under remake
 
-The ecosystem is being rebuilt from the ground up, node by node, with the
-infrastructure finally matching the ambition. The nodes below are the ones
-already designed and being re-implemented; the live subdomains return as
-each one ships.
+Rebuilt node by node; live subdomains return as each one ships.
 
 | Node | Focus | Status |
 | :--- | :--- | :--- |
 | **shipfree** | Agent Skill for zero-cost AI deployment | **Live** |
-| **waxwing** | Crate-digging browser player — your files, Apple previews, full archive.org recordings, YouTube via its own embed | **[Live](https://aryanrajmaurya.github.io/waxwing/)** |
-| **@TheIZGIV** | Autonomous content agent — runs a YouTube, Instagram and Facebook channel with no human in the publishing loop | **Live** |
+| **waxwing** | Browser music player — local files, archive.org, Apple previews, YouTube embed | **[Live](https://aryanrajmaurya.github.io/waxwing/)** |
+| **@TheIZGIV** | Autonomous content agent — runs YouTube/Instagram/Facebook, no human in the loop | **Live** |
+| **llama** | Free LLM API gateway — keyless-first failover, server-side context | **[Live](https://izgiv.vercel.app)** ✅ |
 | **friday** | Agentic voice assistant, RAG-backed memory | Under remake |
-| **llama** | Free LLM API gateway — keyless-first multi-upstream failover, server-side context, chat + image gen | **[Live](https://izgiv.vercel.app)** ✅ |
 | **groq** | Groq/Llama chat panel | [izgiv-groq.vercel.app](https://izgiv-groq.vercel.app) ⚠️ |
 | **stream** | High-fidelity music streaming | [izgiv-stream.vercel.app](https://izgiv-stream.vercel.app) |
 | **chat** | Ephemeral encrypted chat — no accounts, no logs | [izgiv-chat.levelingdragon.workers.dev](https://izgiv-chat.levelingdragon.workers.dev) |
 | **image** | AI image generation hub | [izgiv-image.vercel.app](https://izgiv-image.vercel.app) |
-| **wallpaper** | Premium HD wallpaper library | [thewallpaper.vercel.app](https://thewallpaper-ieffh3zjw-levelingdragons-projects.vercel.app) ✅ |
-| **desktop** | Futuristic OS simulation | Under remake |
+| **wallpaper** | Premium HD wallpaper library | [thewallpaper.vercel.app](https://thewallpaper.vercel.app) ✅ |
+| **chatroom** | Real-time chat engine — SQLite DO + WebSocket | [izgiv-chatroom.levelingdragon.workers.dev](https://izgiv-chatroom.levelingdragon.workers.dev) |
 | **hymn** | AI voice assistant — conversations stay local | [izgiv-hymn.vercel.app](https://izgiv-hymn.vercel.app) |
 | **armage** | Python Flask web app | [armage.izgiv.tech](https://armage.izgiv.tech) |
-| **chatroom** | Real-time chat engine — SQLite DO + WebSocket | [izgiv-chatroom.levelingdragon.workers.dev](https://izgiv-chatroom.levelingdragon.workers.dev) |
+| **moody** | AI mood analysis | [moody.izgiv.tech](https://moody.izgiv.tech) |
+| **desktop** | Futuristic OS simulation | Under remake |
 | **monarch** | Python bot framework | Planned |
 | **studio** | Next.js 15 creative studio | Planned |
-| **moody** | AI mood analysis | [moody.izgiv.tech](https://moody.izgiv.tech) |
 | **mail** | Verbal mail server | Planned |
-
-The pattern across all of them is the same one `shipfree` encodes: cheap
-tiers are a different shape, and knowing the shape is the whole game.
 
 ---
 
@@ -165,8 +134,6 @@ tiers are a different shape, and knowing the shape is the whole game.
 | [`TheIZGIV`](https://github.com/AryanRajMaurya/TheIZGIV) | IZGIV is a premium, AI-powered desktop music player built for those who value minimalist aesthetics, high-fidelity audio, and a seamless cloud-local hybrid experience. | 5 | 2026-04-03 |
 <!-- live:end -->
 
-Everything else in the ecosystem is being rebuilt node by node.
-
 ---
 
 ### 🛠️ Technical Arsenal
@@ -175,11 +142,11 @@ Everything else in the ecosystem is being rebuilt node by node.
 </p>
 
 - **AI/ML**: PyTorch, YOLOv8/v11, OpenCV, BLIP-2, coordinate attention, Albumentations
-- **Agents**: Model Context Protocol, LiveKit, Gemini Live, LangChain, RAG, Mem0, Chroma, n8n, MCP tool execution
-- **Realtime**: WebRTC, WebSockets, Durable Objects, streaming inference, 10-band WebAudio EQ
-- **Media**: FFmpeg, MoviePy, Librosa, Edge-TTS, beat-synchronous editing, autonomous publishing agents
-- **Edge & infra**: Cloudflare Workers, D1, KV, R2, Queues, Durable Objects, Docker, Wrangler, Vercel
-- **Languages**: Python, TypeScript, JavaScript, SQL, C/C++, HTML/CSS
+- **Agents**: MCP, LiveKit, Gemini Live, LangChain, RAG, Mem0, Chroma, n8n
+- **Realtime**: WebRTC, WebSockets, Durable Objects, streaming inference, WebAudio
+- **Media**: FFmpeg, MoviePy, Librosa, Edge-TTS, autonomous publishing agents
+- **Edge & infra**: Cloudflare Workers/D1/KV/R2/Queues, Docker, Vercel
+- **Languages**: Python, TypeScript, JavaScript, SQL, C/C++
 - **Environment**: CachyOS/Arch + Hyprland, Linux // Windows
 
 ---
@@ -201,16 +168,8 @@ Everything else in the ecosystem is being rebuilt node by node.
 - **LinkedIn**: [AryanRajMaurya](https://linkedin.com/in/AryanRajMaurya)
 - **Email**: [aryanrajmauryavanshi@gmail.com](mailto:aryanrajmauryavanshi@gmail.com)
 - **Discord**: `@izgiv` — [join the community](https://discord.gg/T2uZnVfQPw)
+- **[@TheIZGIV](https://www.youtube.com/@theizgiv)**: autonomous content agent running [YouTube](https://www.youtube.com/@theizgiv) · [Instagram](https://www.instagram.com/theizgiv/) · [Facebook](https://www.facebook.com/theizgiv) — no human in the publishing loop
 - **Profile visits**: <img src="https://komarev.com/ghpvc/?username=AryanRajMaurya&color=blueviolet&style=flat-square" align="center" />
-
-**[@TheIZGIV](https://www.youtube.com/@theizgiv)** is where the autoposter lives — an
-autonomous content agent that writes, edits and publishes to YouTube,
-Instagram and Facebook with no human in the publishing loop. It runs the
-channel, not just the tooling.
-- 
-**YouTube**: [@TheIZGIV](https://www.youtube.com/@theizgiv)
-- **Instagram**: [@TheIZGIV](https://www.instagram.com/theizgiv/)
-- **Facebook**: [@TheIZGIV](https://www.facebook.com/theizgiv)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner-direct-single.gif" width="100%" />
