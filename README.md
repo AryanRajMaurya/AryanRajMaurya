@@ -57,6 +57,27 @@ One repository publishes to **twelve agent harnesses** — Claude Code, Codex, C
 
 ---
 
+#### [`IZGIV API`](https://izgiv.vercel.app) — one endpoint over every free LLM that exists
+
+Free LLM endpoints fail in a dozen distinct ways: quota exhaustion, IP bans, retired models, silent 429s, hosts that only answer residential networks. This gateway aggregates the whole unstable free pool into one OpenAI-compatible endpoint where the caller never learns — and can never learn — which upstream answered.
+
+Routing is keyless-first: all normal traffic rotates across anonymous upstreams (Pollinations Classic, Kilo Gateway, APIsFreeLLM, Free.ai) with per-call failover, and keyed routers engage only when the entire keyless pool is down. Publicly there are exactly three models — `izgiv-auto`, `izgiv-fast`, `izgiv-smart` — and every response is sanitized server-side, so no upstream model name, backend or plan tier ever leaks. A keyless caller and a key holder receive byte-identical error shapes; the 429 doesn't tell you which one you are.
+
+Conversation state lives on the server. A request can be a single `message`; the gateway returns a `conversation_id` and replays stored history from Postgres on the next call, so clients never manage context themselves. Stateless `messages[]` callers keep working unchanged — both shapes hit the same chain.
+
+Rate limiting exposed a serverless truth: in-memory counters scatter across lambda instances, so a sixth request in a minute could land on a fresh instance and pass. The limiter is now fixed-window buckets in shared Postgres with atomic upserts — 1 req/35s keyless, 5 req/min with a key — enforced identically on every instance, failing open if the database drops so chat never dies with it.
+
+```bash
+curl https://izgiv.vercel.app/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "hello"}'
+# → {"choices":[{"message":{"content":"..."}}], "conversation_id": "..."}
+```
+
+The source is private; the API and its docs are live: **[izgiv.vercel.app](https://izgiv.vercel.app)** · **[docs](https://izgiv.vercel.app/docs)**
+
+---
+
 #### [`remotion-headless`](https://github.com/AryanRajMaurya/remotion-headless) — render Remotion where its CDN is blocked
 
 Remotion fetches Chrome Headless Shell from `remotion.media` on its first render. On a locked-down host that download dies with `read ECONNRESET`, and the CLI has no mirror flag. This wrapper resolves the same pinned Chrome for Testing build from `storage.googleapis.com`, passes `--browser-executable`, and ships the Debian image that still builds when Alpine's `apk` CDN is unreachable.
@@ -109,7 +130,7 @@ each one ships.
 | **waxwing** | Crate-digging browser player — your files, Apple previews, full archive.org recordings, YouTube via its own embed | **[Live](https://aryanrajmaurya.github.io/waxwing/)** |
 | **@TheIZGIV** | Autonomous content agent — runs a YouTube, Instagram and Facebook channel with no human in the publishing loop | **Live** |
 | **friday** | Agentic voice assistant, RAG-backed memory | Under remake |
-| **llama** | Free LLM API gateway — auto-routed chat + image gen | [izgiv.vercel.app](https://izgiv.vercel.app) 📖 |
+| **llama** | Free LLM API gateway — keyless-first multi-upstream failover, server-side context, chat + image gen | **[Live](https://izgiv.vercel.app)** ✅ |
 | **groq** | Groq/Llama chat panel | [izgiv-groq.vercel.app](https://izgiv-groq.vercel.app) ⚠️ |
 | **stream** | High-fidelity music streaming | [izgiv-stream.vercel.app](https://izgiv-stream.vercel.app) |
 | **chat** | Ephemeral encrypted chat — no accounts, no logs | [izgiv-chat.levelingdragon.workers.dev](https://izgiv-chat.levelingdragon.workers.dev) |
